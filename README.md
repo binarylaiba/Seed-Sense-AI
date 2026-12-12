@@ -1,1 +1,1 @@
-# Dual-Sense-AI
+# Seed-Sense-AI
