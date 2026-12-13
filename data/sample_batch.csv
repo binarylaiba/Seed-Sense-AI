@@ -1,0 +1,21 @@
+batch_id,filename,class,image_path,label_source,review_status
+DEMO-BATCH-001,ND001.bmp,ND,data/sample_images/ND/ND001.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,ND002.bmp,ND,data/sample_images/ND/ND002.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,ND003.bmp,ND,data/sample_images/ND/ND003.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,ND004.bmp,ND,data/sample_images/ND/ND004.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,ND005.bmp,ND,data/sample_images/ND/ND005.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,LD001.bmp,LD,data/sample_images/LD/LD001.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,LD002.bmp,LD,data/sample_images/LD/LD002.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,LD003.bmp,LD,data/sample_images/LD/LD003.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,LD004.bmp,LD,data/sample_images/LD/LD004.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,LD005.bmp,LD,data/sample_images/LD/LD005.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,MD001.bmp,MD,data/sample_images/MD/MD001.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,MD002.bmp,MD,data/sample_images/MD/MD002.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,MD003.bmp,MD,data/sample_images/MD/MD003.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,MD004.bmp,MD,data/sample_images/MD/MD004.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,MD005.bmp,MD,data/sample_images/MD/MD005.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,HD001.bmp,HD,data/sample_images/HD/HD001.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,HD002.bmp,HD,data/sample_images/HD/HD002.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,HD003.bmp,HD,data/sample_images/HD/HD003.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,HD004.bmp,HD,data/sample_images/HD/HD004.bmp,Existing dataset folder label,Pending human review
+DEMO-BATCH-001,HD005.bmp,HD,data/sample_images/HD/HD005.bmp,Existing dataset folder label,Pending human review
