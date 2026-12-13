@@ -1,0 +1,199 @@
+{
+  "model_version": "resnet50-ft-20261213",
+  "arch": "resnet50",
+  "weights_file": "seed_classifier.pt",
+  "created_at": "2026-12-13T07:54:02+00:00",
+  "categories": [
+    "ND",
+    "LD",
+    "MD",
+    "HD"
+  ],
+  "category_names": {
+    "ND": "No Damage",
+    "LD": "Low Damage",
+    "MD": "Medium Damage",
+    "HD": "High Damage"
+  },
+  "expected_size": 200,
+  "crop_size": 128,
+  "input_size": 224,
+  "tta": "8 views (4 rotations x horizontal flip), logits averaged",
+  "temperature": 0.8829,
+  "review_confidence_threshold": 0.7,
+  "review_margin_threshold": 0.15,
+  "dataset": {
+    "source": "https://github.com/divyanthlg/canola_radiography_dataset",
+    "duplicates": {
+      "images_found": 3029,
+      "images_kept": 3010,
+      "duplicate_groups_same_label": 19,
+      "duplicates_dropped": 19,
+      "conflicting_groups": 0,
+      "conflicting_images_dropped": 0,
+      "examples": [
+        [
+          "ND1082.bmp",
+          "ND1083.bmp"
+        ],
+        [
+          "ND196.bmp",
+          "ND197.bmp"
+        ],
+        [
+          "ND207.bmp",
+          "ND208.bmp"
+        ],
+        [
+          "ND309.bmp",
+          "ND310.bmp"
+        ],
+        [
+          "ND443.bmp",
+          "ND444.bmp"
+        ],
+        [
+          "ND693.bmp",
+          "ND694.bmp"
+        ],
+        [
+          "ND695.bmp",
+          "ND696.bmp"
+        ],
+        [
+          "LD205.bmp",
+          "LD206.bmp"
+        ],
+        [
+          "LD208.bmp",
+          "LD209.bmp"
+        ],
+        [
+          "LD294.bmp",
+          "LD295.bmp"
+        ]
+      ]
+    },
+    "split": {
+      "train": {
+        "ND": 820,
+        "LD": 466,
+        "MD": 566,
+        "HD": 254
+      },
+      "val": {
+        "ND": 176,
+        "LD": 100,
+        "MD": 122,
+        "HD": 54
+      },
+      "test": {
+        "ND": 176,
+        "LD": 100,
+        "MD": 122,
+        "HD": 54
+      }
+    },
+    "split_seed": 42,
+    "preprocessing_warnings": {
+      "train": {
+        "2 separate objects found": 6,
+        "The seed touches the image edge and may be cut off": 2
+      },
+      "val": {
+        "The seed touches the image edge and may be cut off": 1
+      },
+      "test": {}
+    }
+  },
+  "training": {
+    "epochs_run": 34,
+    "best_epoch": 19,
+    "best_val_macro_f1": 0.8871,
+    "batch_size": 64,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "class_weights": {
+      "ND": 0.642,
+      "LD": 1.13,
+      "MD": 0.93,
+      "HD": 2.073
+    },
+    "device": "cuda",
+    "torch": "2.11.0+cu128",
+    "minutes": 1.4
+  },
+  "feature_reference": {
+    "median": {
+      "ND": {
+        "area_px": 4909.5,
+        "circularity": 0.8781,
+        "solidity": 0.9873,
+        "aspect_ratio": 1.082,
+        "mean_intensity": 131.77,
+        "intensity_std": 18.435,
+        "dark_fraction": 0.0415,
+        "edge_density": 0.0968
+      },
+      "LD": {
+        "area_px": 5001.5,
+        "circularity": 0.877,
+        "solidity": 0.9869,
+        "aspect_ratio": 1.053,
+        "mean_intensity": 125.64,
+        "intensity_std": 18.145,
+        "dark_fraction": 0.0513,
+        "edge_density": 0.1262
+      },
+      "MD": {
+        "area_px": 5202.5,
+        "circularity": 0.87,
+        "solidity": 0.9861,
+        "aspect_ratio": 1.0577,
+        "mean_intensity": 123.265,
+        "intensity_std": 20.25,
+        "dark_fraction": 0.069,
+        "edge_density": 0.1701
+      },
+      "HD": {
+        "area_px": 5702.0,
+        "circularity": 0.8468,
+        "solidity": 0.9818,
+        "aspect_ratio": 1.0644,
+        "mean_intensity": 114.99,
+        "intensity_std": 23.805,
+        "dark_fraction": 0.1053,
+        "edge_density": 0.2147
+      }
+    },
+    "ND_p10": {
+      "area_px": 4007.3,
+      "circularity": 0.8426,
+      "solidity": 0.9827,
+      "aspect_ratio": 1.0126,
+      "mean_intensity": 115.947,
+      "intensity_std": 14.976,
+      "dark_fraction": 0.0184,
+      "edge_density": 0.0317
+    },
+    "ND_p90": {
+      "area_px": 5901.3,
+      "circularity": 0.8925,
+      "solidity": 0.9892,
+      "aspect_ratio": 1.2414,
+      "mean_intensity": 147.879,
+      "intensity_std": 22.542,
+      "dark_fraction": 0.0773,
+      "edge_density": 0.1846
+    }
+  },
+  "test_metrics": {
+    "n_test": 452,
+    "accuracy": 0.8739,
+    "macro_f1": 0.8549,
+    "quadratic_kappa": 0.9443,
+    "within_one_class": 1.0,
+    "ece_uncalibrated": 0.0271,
+    "ece_calibrated": 0.0382
+  }
+}

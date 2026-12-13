@@ -1,0 +1,39 @@
+{
+  "selection_rule": "highest validation macro-F1",
+  "chosen": "resnet50",
+  "runs": [
+    {
+      "arch": "resnet18",
+      "best_val_macro_f1": 0.877,
+      "best_epoch": 13,
+      "test_accuracy": 0.8363,
+      "test_macro_f1": 0.8138,
+      "test_kappa": 0.9263,
+      "ece_calibrated": 0.0333,
+      "weights_mb": 22.4,
+      "train_minutes": 0.4
+    },
+    {
+      "arch": "efficientnet_b0",
+      "best_val_macro_f1": 0.8671,
+      "best_epoch": 14,
+      "test_accuracy": 0.8739,
+      "test_macro_f1": 0.8517,
+      "test_kappa": 0.9453,
+      "ece_calibrated": 0.0225,
+      "weights_mb": 8.2,
+      "train_minutes": 0.8
+    },
+    {
+      "arch": "resnet50",
+      "best_val_macro_f1": 0.8871,
+      "best_epoch": 19,
+      "test_accuracy": 0.8739,
+      "test_macro_f1": 0.8549,
+      "test_kappa": 0.9443,
+      "ece_calibrated": 0.0382,
+      "weights_mb": 47.2,
+      "train_minutes": 1.4
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+[15:52:43] device: cuda (NVIDIA GeForce RTX 5080)
+[15:52:43] images: 3029 found, 3010 kept (19 duplicates, 0 conflicting)
+[15:52:45] train: 2106 images {'ND': 820, 'LD': 466, 'MD': 566, 'HD': 254}; preprocessing warnings: {'2 separate objects found': 6, 'The seed touches the image edge and may be cut off': 2}
+[15:52:45] val: 452 images {'ND': 176, 'LD': 100, 'MD': 122, 'HD': 54}; preprocessing warnings: {'The seed touches the image edge and may be cut off': 1}
+[15:52:45] test: 452 images {'ND': 176, 'LD': 100, 'MD': 122, 'HD': 54}; preprocessing warnings: none
+[15:52:47] epoch  1  train loss 1.3409  val loss 1.3729  val acc 0.372  val macro-F1 0.278  *  (3s)
+[15:52:50] epoch  2  train loss 1.0205  val loss 1.2354  val acc 0.285  val macro-F1 0.289  *  (2s)
+[15:52:52] epoch  3  train loss 0.5793  val loss 1.7143  val acc 0.316  val macro-F1 0.330  *  (2s)
+[15:52:54] epoch  4  train loss 0.4794  val loss 0.5255  val acc 0.785  val macro-F1 0.752  *  (2s)
+[15:52:57] epoch  5  train loss 0.4593  val loss 0.5026  val acc 0.805  val macro-F1 0.776  *  (2s)
+[15:52:59] epoch  6  train loss 0.4834  val loss 0.4467  val acc 0.827  val macro-F1 0.798  *  (2s)
+[15:53:01] epoch  7  train loss 0.4741  val loss 0.4685  val acc 0.810  val macro-F1 0.783  (2s)
+[15:53:03] epoch  8  train loss 0.3800  val loss 0.3631  val acc 0.867  val macro-F1 0.848  *  (2s)
+[15:53:06] epoch  9  train loss 0.4092  val loss 1.0062  val acc 0.553  val macro-F1 0.534  (2s)
+[15:53:08] epoch 10  train loss 0.3771  val loss 0.8640  val acc 0.575  val macro-F1 0.598  (2s)
+[15:53:10] epoch 11  train loss 0.4134  val loss 0.4153  val acc 0.843  val macro-F1 0.819  (2s)
+[15:53:12] epoch 12  train loss 0.3734  val loss 0.5966  val acc 0.750  val macro-F1 0.710  (2s)
+[15:53:15] epoch 13  train loss 0.3598  val loss 0.4092  val acc 0.847  val macro-F1 0.830  (2s)
+[15:53:17] epoch 14  train loss 0.3323  val loss 0.4022  val acc 0.845  val macro-F1 0.825  (2s)
+[15:53:19] epoch 15  train loss 0.3406  val loss 0.5429  val acc 0.785  val macro-F1 0.750  (2s)
+[15:53:21] epoch 16  train loss 0.3382  val loss 0.4228  val acc 0.836  val macro-F1 0.811  (2s)
+[15:53:24] epoch 17  train loss 0.3093  val loss 0.5266  val acc 0.785  val macro-F1 0.753  (2s)
+[15:53:26] epoch 18  train loss 0.3368  val loss 0.3302  val acc 0.861  val macro-F1 0.841  (2s)
+[15:53:28] epoch 19  train loss 0.3012  val loss 0.2727  val acc 0.900  val macro-F1 0.887  *  (2s)
+[15:53:30] epoch 20  train loss 0.2894  val loss 0.5321  val acc 0.779  val macro-F1 0.754  (2s)
+[15:53:33] epoch 21  train loss 0.2845  val loss 0.2780  val acc 0.898  val macro-F1 0.883  (2s)
+[15:53:35] epoch 22  train loss 0.3091  val loss 0.3932  val acc 0.863  val macro-F1 0.844  (2s)
+[15:53:37] epoch 23  train loss 0.3004  val loss 0.4793  val acc 0.827  val macro-F1 0.799  (2s)
+[15:53:39] epoch 24  train loss 0.2594  val loss 0.3383  val acc 0.885  val macro-F1 0.872  (2s)
+[15:53:42] epoch 25  train loss 0.2571  val loss 0.3418  val acc 0.872  val macro-F1 0.846  (2s)
+[15:53:44] epoch 26  train loss 0.2417  val loss 0.5392  val acc 0.805  val macro-F1 0.779  (2s)
+[15:53:46] epoch 27  train loss 0.2620  val loss 0.6356  val acc 0.781  val macro-F1 0.748  (2s)
+[15:53:48] epoch 28  train loss 0.2414  val loss 0.4457  val acc 0.841  val macro-F1 0.813  (2s)
+[15:53:51] epoch 29  train loss 0.2544  val loss 0.3241  val acc 0.887  val macro-F1 0.872  (2s)
+[15:53:53] epoch 30  train loss 0.2483  val loss 0.2840  val acc 0.881  val macro-F1 0.859  (2s)
+[15:53:55] epoch 31  train loss 0.2268  val loss 0.3171  val acc 0.878  val macro-F1 0.854  (2s)
+[15:53:57] epoch 32  train loss 0.2710  val loss 0.3843  val acc 0.852  val macro-F1 0.825  (2s)
+[15:54:00] epoch 33  train loss 0.2178  val loss 0.2902  val acc 0.892  val macro-F1 0.871  (2s)
+[15:54:02] epoch 34  train loss 0.1801  val loss 0.3628  val acc 0.858  val macro-F1 0.837  (2s)
+[15:54:02] no improvement for 15 epochs; stopping
+[15:54:04] temperature: 0.8829
+[15:54:06] test: accuracy 0.874  macro-F1 0.855  kappa 0.944  ECE 0.027 -> 0.038
+[15:54:06] saved runs/resnet50/seed_classifier.pt (47.2 MB); report in runs/resnet50/docs
