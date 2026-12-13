@@ -1,0 +1,10 @@
+[theme]
+base = "light"
+primaryColor = "#2e7d32"
+
+[server]
+# Per-file limit, matched to the backend's MAX_UPLOAD_MB.
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false
