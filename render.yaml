@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: seedsense-ai-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.15
+      - key: AGENT_MODE
+        value: mock
+
+  - type: web
+    name: seedsense-ai-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run frontend/app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.15
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: seedsense-ai-api
+          envVarKey: RENDER_EXTERNAL_URL

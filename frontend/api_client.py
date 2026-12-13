@@ -1,6 +1,7 @@
 """Thin client for the SeedSense backend API. Every call the dashboard makes goes through here."""
 
 import os
+from typing import Literal
 
 import requests
 
@@ -60,6 +61,25 @@ def upload(files: list[tuple[str, bytes, str | None]]) -> dict:
 
 def inspect(image_id: int) -> dict:
     return _request("POST", "/inspect", json={"image_id": image_id}).json()
+
+
+def review(
+    inspection_id: int,
+    reviewer: str,
+    decision: Literal["approve", "override"],
+    final_category: str | None = None,
+    comment: str | None = None,
+) -> dict:
+    return _request(
+        "POST",
+        f"/review/{inspection_id}",
+        json={
+            "reviewer": reviewer,
+            "decision": decision,
+            "final_category": final_category,
+            "comment": comment,
+        },
+    ).json()
 
 
 def start_batch(image_ids: list[int], name: str | None) -> dict:

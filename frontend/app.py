@@ -139,7 +139,7 @@ def distribution_chart(distribution: dict) -> None:
     labels = [f"{c}\n{CATEGORY_NAMES[c]}" for c in CATEGORIES]
 
     fig, ax = plt.subplots(figsize=(5.2, 2.8), dpi=200)
-    fig.patch.set_facecolor(CHART_SURFACE)
+    fig.set_facecolor(CHART_SURFACE)
     ax.set_facecolor(CHART_SURFACE)
     bars = ax.bar(labels, counts, color=CHART_SERIES, width=0.55, zorder=2)
     ax.bar_label(
@@ -320,6 +320,9 @@ def batch_page() -> None:
             f"{names[i]['status']} · {fmt_time(names[i]['created_at'])}"
         ),
     )
+    if batch_id is None:
+        st.error("Select a batch to view its results.")
+        return
     st.session_state.selected_batch_id = batch_id
 
     try:
@@ -378,6 +381,8 @@ def batch_page() -> None:
     if open_cases:
         st.dataframe(inspections_table(open_cases), hide_index=True,
                      width="stretch", column_config=INSPECTION_COLUMNS)
+        for inspection in open_cases:
+            _review_controls(inspection)
     else:
         st.success("No open cases: every uncertain result has been reviewed.", icon="✅")
 
@@ -400,6 +405,64 @@ def batch_page() -> None:
                 st.caption(f"#{ins['id']} {ins['filename']}  \n**{code}**{conf}{flag}")
 
     _report_section(batch_id)
+
+
+def _review_controls(inspection: dict) -> None:
+    with st.expander(f"Review inspection #{inspection['id']} · {inspection['filename']}"):
+        if inspection["error"]:
+            st.error(f"Inspection failed: {inspection['error']}")
+        elif inspection["reasoning"]:
+            st.caption(inspection["reasoning"])
+
+        can_approve = (
+            inspection["status"] == "pending_review"
+            and inspection["predicted_category"] is not None
+        )
+        if can_approve:
+            choice = st.radio(
+                "Decision",
+                ["Approve prediction", "Override category"],
+                horizontal=True,
+                key=f"review_decision_{inspection['id']}",
+            )
+            decision = "approve" if choice == "Approve prediction" else "override"
+        else:
+            st.caption("This inspection has no prediction to approve; assign a category.")
+            decision = "override"
+
+        final_category = None
+        if decision == "override":
+            predicted = inspection["predicted_category"]
+            final_category = st.selectbox(
+                "Final category",
+                CATEGORIES,
+                index=CATEGORIES.index(predicted) if predicted in CATEGORIES else 0,
+                format_func=category_label,
+                key=f"review_category_{inspection['id']}",
+            )
+
+        with st.form(key=f"review_form_{inspection['id']}"):
+            reviewer = st.text_input("Reviewer", value="inspector")
+            comment = st.text_area("Comment (optional)")
+            submitted = st.form_submit_button("Save human review", type="primary")
+
+        if submitted:
+            if not reviewer.strip():
+                st.error("Enter a reviewer name before saving the review.")
+                return
+            try:
+                api.review(
+                    inspection["id"],
+                    reviewer.strip(),
+                    decision,
+                    final_category,
+                    comment.strip() or None,
+                )
+            except ApiError as exc:
+                st.error(f"Could not save review: {exc}")
+            else:
+                st.success("Review saved.")
+                st.rerun()
 
 
 @st.fragment(run_every=BATCH_POLL_SECONDS)
