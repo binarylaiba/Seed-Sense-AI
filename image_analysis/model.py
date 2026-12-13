@@ -61,6 +61,18 @@ def tta_logits(model: nn.Module, x: torch.Tensor) -> torch.Tensor:
     return torch.stack(outs).mean(0)
 
 
+@torch.inference_mode()
+def predict_logits(model: nn.Module, crops: np.ndarray, device: torch.device | str, tta: bool = False,
+                   batch_size: int = 128) -> np.ndarray:
+    """Raw logits for uint8 crops (N, S, S), optionally averaged over 8 views."""
+    model.eval()
+    out = []
+    for i in range(0, len(crops), batch_size):
+        x = to_input(crops[i:i + batch_size], device)
+        out.append((tta_logits(model, x) if tta else model(x)).float().cpu())
+    return torch.cat(out).numpy()
+
+
 def save_weights(model: nn.Module, path: Path) -> None:
     """Saved as float16: half the size, same predictions to within rounding."""
     state = {k: (v.half() if v.is_floating_point() else v) for k, v in model.state_dict().items()}

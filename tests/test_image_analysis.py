@@ -146,3 +146,25 @@ def test_backend_contract():
     assert r["category"] in ("ND", "LD", "MD", "HD")
     assert isinstance(r["confidence"], float)
     assert isinstance(r["needs_review"], bool)
+
+
+@needs_model
+def test_batch_matches_single_and_keeps_order(tmp_path):
+    from image_analysis import analyze_image, analyze_images
+
+    bad = tmp_path / "broken.bmp"
+    bad.write_text("not an image")
+    files = sample_files()[:3]
+    results = analyze_images([files[0], bad, files[1], files[2]])
+    assert [r["image_path"] for r in results] == [str(files[0]), str(bad), str(files[1]), str(files[2])]
+    assert "error" in results[1] and "category" not in results[1]
+    for f, r in zip(files, [results[0], results[2], results[3]]):
+        single = analyze_image(f)
+        assert r["category"] == single["category"]
+        assert abs(r["confidence"] - single["confidence"]) < 1e-3
+
+
+def test_batch_of_unreadable_files_needs_no_model(tmp_path):
+    from image_analysis import analyze_images
+
+    assert analyze_images([tmp_path / "missing.bmp"])[0]["error"]

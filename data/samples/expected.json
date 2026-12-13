@@ -1,60 +1,60 @@
 {
-  "model_version": "resnet50-ft-20261213",
+  "model_version": "efficientnet_b0-ft-20261213",
   "samples": [
     {
       "file": "ND425.bmp",
       "true_category": "ND",
       "expected_category": "ND",
-      "expected_confidence": 0.9978,
+      "expected_confidence": 0.9872,
       "expected_needs_review": false
     },
     {
       "file": "ND1164.bmp",
       "true_category": "ND",
       "expected_category": "ND",
-      "expected_confidence": 0.9945,
+      "expected_confidence": 0.9931,
       "expected_needs_review": false
     },
     {
       "file": "LD287.bmp",
       "true_category": "LD",
       "expected_category": "LD",
-      "expected_confidence": 0.9483,
+      "expected_confidence": 0.946,
       "expected_needs_review": false
     },
     {
       "file": "LD511.bmp",
       "true_category": "LD",
       "expected_category": "ND",
-      "expected_confidence": 0.704,
+      "expected_confidence": 0.8398,
       "expected_needs_review": false
     },
     {
       "file": "MD021.bmp",
       "true_category": "MD",
       "expected_category": "HD",
-      "expected_confidence": 0.8686,
+      "expected_confidence": 0.9337,
       "expected_needs_review": false
     },
     {
       "file": "MD035.bmp",
       "true_category": "MD",
       "expected_category": "HD",
-      "expected_confidence": 0.831,
+      "expected_confidence": 0.9718,
       "expected_needs_review": false
     },
     {
       "file": "HD348.bmp",
       "true_category": "HD",
       "expected_category": "HD",
-      "expected_confidence": 0.9902,
+      "expected_confidence": 0.9978,
       "expected_needs_review": false
     },
     {
       "file": "HD245.bmp",
       "true_category": "HD",
       "expected_category": "HD",
-      "expected_confidence": 0.9997,
+      "expected_confidence": 0.9991,
       "expected_needs_review": false
     }
   ]

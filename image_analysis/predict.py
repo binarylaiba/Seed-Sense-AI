@@ -12,8 +12,8 @@ import torch
 
 from image_analysis import config
 from image_analysis.features import compute_features, describe_features
-from image_analysis.model import load_weights, tta_logits, to_input
-from image_analysis.preprocess import preprocess_image
+from image_analysis.model import load_weights, predict_logits
+from image_analysis.preprocess import ImageAnalysisError, preprocess_image
 
 
 class Predictor:
@@ -31,14 +31,9 @@ class Predictor:
         self.temperature = float(self.meta.get("temperature", 1.0))
         self.version = self.meta["model_version"]
 
-    @torch.inference_mode()
     def logits(self, crops: np.ndarray, tta: bool = True, batch_size: int = 128) -> np.ndarray:
         """Raw logits (before temperature) for uint8 crops (N, S, S)."""
-        out = []
-        for i in range(0, len(crops), batch_size):
-            x = to_input(crops[i:i + batch_size], self.device)
-            out.append((tta_logits(self.model, x) if tta else self.model(x)).float().cpu())
-        return torch.cat(out).numpy()
+        return predict_logits(self.model, crops, self.device, tta=tta, batch_size=batch_size)
 
     def probabilities(self, crops: np.ndarray, tta: bool = True) -> np.ndarray:
         return softmax(self.logits(crops, tta) / self.temperature)
@@ -79,30 +74,7 @@ def _reasoning(code: str, conf: float, second: str, p2: float, hints: list[str],
     return " ".join(parts)
 
 
-def analyze_image(image_path: str | Path, *, tta: bool = True) -> dict:
-    """Classify one seed X-ray image.
-
-    Returns:
-        category          "ND" | "LD" | "MD" | "HD"
-        category_name     e.g. "High Damage"
-        confidence        calibrated probability of `category`, 0..1
-        probabilities     {"ND": p, "LD": p, "MD": p, "HD": p}, sums to 1
-        margin            confidence minus the second-highest probability
-        uncertain         True if confidence < 0.7, margin < 0.15, or any warning
-        needs_review      same as `uncertain` (the backend's key)
-        reasoning         one-paragraph summary, ready for the backend/report
-        features          OpenCV measurements of the seed (see features.py)
-        explanation_hints plain-language notes on unusual features
-        warnings          problems with the input image (empty if none)
-        model_version     which trained model produced this
-        experimental      always True
-
-    Raises ImageAnalysisError (a ValueError) if the file is missing or not an image.
-    """
-    prep = preprocess_image(image_path)
-    predictor = get_predictor()
-    probs = predictor.probabilities(prep.crop[None], tta=tta)[0]
-
+def _build_result(prep, probs: np.ndarray, predictor: Predictor) -> dict:
     order = np.argsort(probs)[::-1]
     best, second = config.CATEGORIES[order[0]], config.CATEGORIES[order[1]]
     confidence, p2 = float(probs[order[0]]), float(probs[order[1]])
@@ -133,3 +105,57 @@ def analyze_image(image_path: str | Path, *, tta: bool = True) -> dict:
         "model_version": predictor.version,
         "experimental": True,
     }
+
+
+def analyze_image(image_path: str | Path, *, tta: bool = True) -> dict:
+    """Classify one seed X-ray image.
+
+    Returns:
+        category          "ND" | "LD" | "MD" | "HD"
+        category_name     e.g. "High Damage"
+        confidence        calibrated probability of `category`, 0..1
+        probabilities     {"ND": p, "LD": p, "MD": p, "HD": p}, sums to 1
+        margin            confidence minus the second-highest probability
+        uncertain         True if confidence < 0.7, margin < 0.15, or any warning
+        needs_review      same as `uncertain` (the backend's key)
+        reasoning         one-paragraph summary, ready for the backend/report
+        features          OpenCV measurements of the seed (see features.py)
+        explanation_hints plain-language notes on unusual features
+        warnings          problems with the input image (empty if none)
+        model_version     which trained model produced this
+        experimental      always True
+
+    Raises ImageAnalysisError (a ValueError) if the file is missing or not an image.
+    """
+    prep = preprocess_image(image_path)
+    predictor = get_predictor()
+    probs = predictor.probabilities(prep.crop[None], tta=tta)[0]
+    return _build_result(prep, probs, predictor)
+
+
+def analyze_images(image_paths: list[str | Path], *, tta: bool = True) -> list[dict]:
+    """Classify many images in one call (same results as analyze_image, one per path).
+
+    Returns one dict per path, in the same order, each with an extra
+    "image_path" key. A file that cannot be read does not stop the batch: its
+    entry is {"image_path": ..., "error": "..."} instead of a result.
+    """
+    preps, errors = {}, {}
+    for i, path in enumerate(image_paths):
+        try:
+            preps[i] = preprocess_image(path)
+        except ImageAnalysisError as exc:
+            errors[i] = str(exc)
+    results: list[dict] = []
+    probs = {}
+    if preps:
+        predictor = get_predictor()
+        idx = list(preps)
+        batch = predictor.probabilities(np.stack([preps[i].crop for i in idx]), tta=tta)
+        probs = dict(zip(idx, batch))
+    for i, path in enumerate(image_paths):
+        if i in errors:
+            results.append({"image_path": str(path), "error": errors[i]})
+        else:
+            results.append({"image_path": str(path), **_build_result(preps[i], probs[i], predictor)})
+    return results
