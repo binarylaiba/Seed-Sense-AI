@@ -22,12 +22,12 @@ Real output (this seed is labelled MD; the model says HD, the class next to it):
 {
   "category": "HD",
   "category_name": "High Damage",
-  "confidence": 0.8686,
-  "probabilities": {"ND": 0.0, "LD": 0.0, "MD": 0.1314, "HD": 0.8686},
-  "margin": 0.7371,
+  "confidence": 0.9337,
+  "probabilities": {"ND": 0.0002, "LD": 0.0003, "MD": 0.0658, "HD": 0.9337},
+  "margin": 0.8679,
   "uncertain": false,
   "needs_review": false,
-  "reasoning": "Model predicts HD (High Damage) with confidence 0.87; next most likely is MD (0.13). Measured features: Outline has dents or folds (measured 0.977; 80% of undamaged seeds: 0.983 to 0.989); More internal edges, such as cracks or wrinkles (measured 0.248; 80% of undamaged seeds: 0.032 to 0.185). Experimental model, not a validated grading instrument.",
+  "reasoning": "Model predicts HD (High Damage) with confidence 0.93; next most likely is MD (0.07). Measured features: Outline has dents or folds (measured 0.977; 80% of undamaged seeds: 0.983 to 0.989); More internal edges, such as cracks or wrinkles (measured 0.248; 80% of undamaged seeds: 0.032 to 0.185). Experimental model, not a validated grading instrument.",
   "features": {"area_px": 4876.0, "circularity": 0.8525, "solidity": 0.9773, "aspect_ratio": 1.0887,
                "mean_intensity": 118.77, "intensity_std": 22.05, "dark_fraction": 0.0696, "edge_density": 0.2484},
   "explanation_hints": [
@@ -35,7 +35,7 @@ Real output (this seed is labelled MD; the model says HD, the class next to it):
     "More internal edges, such as cracks or wrinkles (measured 0.248; 80% of undamaged seeds: 0.032 to 0.185)"
   ],
   "warnings": [],
-  "model_version": "resnet50-ft-20261213",
+  "model_version": "efficientnet_b0-ft-20261213",
   "experimental": true
 }
 ```
@@ -52,6 +52,18 @@ Real output (this seed is labelled MD; the model says HD, the class next to it):
 
 Errors: a missing file or a file that is not an image raises
 `ImageAnalysisError` (a `ValueError`).
+
+Many images at once (for example a batch upload):
+
+```python
+from image_analysis import analyze_images
+
+results = analyze_images(["data/samples/HD348.bmp", "data/samples/ND425.bmp", "broken.bmp"])
+```
+
+Returns one result per path, in the same order, each with an extra
+`image_path` key. A file that cannot be read does not stop the batch: its entry
+is `{"image_path": "broken.bmp", "error": "..."}` instead of a result.
 
 The output already has the four keys the backend reads (`category`,
 `confidence`, `reasoning`, `needs_review`), so `run_inspection` in the agents
@@ -86,7 +98,7 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt -r requirements-ml.txt
 ```
 
-A CPU is enough to run `analyze_image`: about 0.17 s per image on 4 CPU threads (0.02 s with `tta=False`).
+A CPU is enough to run `analyze_image`: about 0.06 s per image on 4 CPU threads (0.01 s with `tta=False`).
 
 ## Retrain and evaluate
 
@@ -95,7 +107,9 @@ https://github.com/divyanthlg/canola_radiography_dataset, folder `dataset/`; it 
 not committed), then:
 
 ```bash
-python -m image_analysis.train --arch resnet50 --epochs 60 --patience 15   # writes models/ and docs/ml_metrics.md
+python -m image_analysis.train        # EfficientNet-B0, ~1 min on a GPU; writes models/ and docs/ml_metrics.md
+python -m image_analysis.cross_validate   # 5-fold comparison of networks and a feature baseline, ~15 min
+python -m image_analysis.explore      # per-class seed measurements: docs/class_features.json and chart
 python -m image_analysis.evaluate     # re-scores the saved model on its test split
 python -m image_analysis.evaluate --refresh-feature-reference   # after editing features.py (no retraining)
 python -m image_analysis.samples      # refreshes data/samples/ and expected.json
@@ -106,9 +120,9 @@ How it works:
 
 1. **Preprocess** (`preprocess.py`): grayscale, find the seed (threshold +
    largest contour), cut a 128×128 window around it, background set to black.
-2. **Network** (`model.py`, `train.py`): ResNet50 pretrained on ImageNet
-   (picked over ResNet18 and EfficientNet-B0 on validation macro-F1; train
-   another with `--arch`),
+2. **Network** (`model.py`, `train.py`): EfficientNet-B0 pretrained on
+   ImageNet (best macro-F1 in 5-fold cross-validation against ResNet18,
+   ResNet50 and averages of them, at 8 MB; train another with `--arch`),
    fine-tuned on the X-rays with rotation/flip augmentation and class weights
    (HD is the rarest class). Stratified 70/15/15 split after removing exact
    duplicates; the best epoch is chosen on validation macro-F1.
@@ -117,4 +131,5 @@ How it works:
 4. **Predict** (`predict.py`): average over 8 rotations/flips, apply the
    temperature, mark uncertain cases.
 
-Results: [docs/ml_evaluation.md](../docs/ml_evaluation.md).
+Results: [docs/ml_evaluation.md](../docs/ml_evaluation.md) (5-fold numbers in
+[docs/cross_validation.md](../docs/cross_validation.md)).

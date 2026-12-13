@@ -1,8 +1,8 @@
 {
-  "model_version": "resnet50-ft-20261213",
-  "arch": "resnet50",
+  "model_version": "efficientnet_b0-ft-20261213",
+  "arch": "efficientnet_b0",
   "weights_file": "seed_classifier.pt",
-  "created_at": "2026-12-13T07:54:02+00:00",
+  "created_at": "2026-12-13T08:40:04+00:00",
   "categories": [
     "ND",
     "LD",
@@ -19,7 +19,7 @@
   "crop_size": 128,
   "input_size": 224,
   "tta": "8 views (4 rotations x horizontal flip), logits averaged",
-  "temperature": 0.8829,
+  "temperature": 0.9789,
   "review_confidence_threshold": 0.7,
   "review_margin_threshold": 0.15,
   "dataset": {
@@ -107,9 +107,9 @@
     }
   },
   "training": {
-    "epochs_run": 34,
-    "best_epoch": 19,
-    "best_val_macro_f1": 0.8871,
+    "epochs_run": 29,
+    "best_epoch": 14,
+    "best_val_macro_f1": 0.8671,
     "batch_size": 64,
     "lr": 0.0003,
     "weight_decay": 0.0001,
@@ -121,7 +121,7 @@
     },
     "device": "cuda",
     "torch": "2.11.0+cu128",
-    "minutes": 1.4
+    "minutes": 0.8
   },
   "feature_reference": {
     "median": {
@@ -190,10 +190,10 @@
   "test_metrics": {
     "n_test": 452,
     "accuracy": 0.8739,
-    "macro_f1": 0.8549,
-    "quadratic_kappa": 0.9443,
+    "macro_f1": 0.8517,
+    "quadratic_kappa": 0.9453,
     "within_one_class": 1.0,
-    "ece_uncalibrated": 0.0271,
-    "ece_calibrated": 0.0382
+    "ece_uncalibrated": 0.0168,
+    "ece_calibrated": 0.0225
   }
 }

@@ -1,39 +1,52 @@
 {
-  "selection_rule": "highest validation macro-F1",
-  "chosen": "resnet50",
+  "selection_rule": "highest mean macro-F1 in 5-fold cross-validation (docs/cross_validation.md)",
+  "chosen": "efficientnet_b0",
+  "ensembles": "averaging networks gained at most +0.004 macro-F1 in cross-validation; not used",
   "runs": [
     {
       "arch": "resnet18",
-      "best_val_macro_f1": 0.877,
-      "best_epoch": 13,
-      "test_accuracy": 0.8363,
-      "test_macro_f1": 0.8138,
-      "test_kappa": 0.9263,
-      "ece_calibrated": 0.0333,
-      "weights_mb": 22.4,
-      "train_minutes": 0.4
+      "cv_macro_f1": {
+        "mean": 0.8532,
+        "std": 0.02
+      },
+      "cv_accuracy": {
+        "mean": 0.8701,
+        "std": 0.0164
+      },
+      "single_split_val_macro_f1": 0.877,
+      "single_split_test_accuracy": 0.8363,
+      "single_split_test_macro_f1": 0.8138,
+      "weights_mb": 22.4
     },
     {
       "arch": "efficientnet_b0",
-      "best_val_macro_f1": 0.8671,
-      "best_epoch": 14,
-      "test_accuracy": 0.8739,
-      "test_macro_f1": 0.8517,
-      "test_kappa": 0.9453,
-      "ece_calibrated": 0.0225,
-      "weights_mb": 8.2,
-      "train_minutes": 0.8
+      "cv_macro_f1": {
+        "mean": 0.8577,
+        "std": 0.0174
+      },
+      "cv_accuracy": {
+        "mean": 0.8741,
+        "std": 0.0139
+      },
+      "single_split_val_macro_f1": 0.8671,
+      "single_split_test_accuracy": 0.8739,
+      "single_split_test_macro_f1": 0.8517,
+      "weights_mb": 8.2
     },
     {
       "arch": "resnet50",
-      "best_val_macro_f1": 0.8871,
-      "best_epoch": 19,
-      "test_accuracy": 0.8739,
-      "test_macro_f1": 0.8549,
-      "test_kappa": 0.9443,
-      "ece_calibrated": 0.0382,
-      "weights_mb": 47.2,
-      "train_minutes": 1.4
+      "cv_macro_f1": {
+        "mean": 0.8461,
+        "std": 0.0145
+      },
+      "cv_accuracy": {
+        "mean": 0.8631,
+        "std": 0.0126
+      },
+      "single_split_val_macro_f1": 0.8871,
+      "single_split_test_accuracy": 0.8739,
+      "single_split_test_macro_f1": 0.8549,
+      "weights_mb": 47.2
     }
   ]
 }

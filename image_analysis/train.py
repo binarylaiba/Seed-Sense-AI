@@ -1,7 +1,7 @@
 """Fine-tune an ImageNet-pretrained CNN on the canola X-ray dataset.
 
-    python -m image_analysis.train                 # resnet50, 60 epochs, GPU if available
-    python -m image_analysis.train --arch efficientnet_b0   # smaller alternative
+    python -m image_analysis.train                 # efficientnet_b0, 60 epochs, GPU if available
+    python -m image_analysis.train --arch resnet50 # another backbone
 
 Writes models/seed_classifier.pt (+ .json settings, split.json) and the
 metrics report in docs/.
@@ -28,7 +28,7 @@ from image_analysis import config
 from image_analysis.data import CropDataset, prepare, remove_duplicates, scan_dataset, split_items, train_augment
 from image_analysis.evaluate import compute_metrics, write_report
 from image_analysis.features import feature_reference
-from image_analysis.model import build_model, save_weights, to_input
+from image_analysis.model import ARCHS, build_model, predict_logits, save_weights, to_input
 from image_analysis.predict import Predictor, softmax
 
 WEIGHTS_FILE = "seed_classifier.pt"
@@ -68,59 +68,32 @@ def relative(p: str) -> str:
         return p
 
 
-@torch.no_grad()
-def predict_logits(model, crops: np.ndarray, device, batch_size: int = 256) -> np.ndarray:
-    model.eval()
-    out = []
-    for i in range(0, len(crops), batch_size):
-        out.append(model(to_input(crops[i:i + batch_size], device)).float().cpu())
-    return torch.cat(out).numpy()
-
-
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def add_training_args(ap: argparse.ArgumentParser) -> None:
+    """Options shared by train.py and cross_validate.py."""
     ap.add_argument("--data-dir", type=Path, default=config.DEFAULT_DATA_DIR)
-    ap.add_argument("--model-dir", type=Path, default=config.MODEL_DIR)
-    ap.add_argument("--docs-dir", type=Path, default=config.DOCS_DIR)
-    ap.add_argument("--arch", default="resnet50", choices=["resnet18", "resnet50", "efficientnet_b0"])
     ap.add_argument("--epochs", type=int, default=60)
     ap.add_argument("--patience", type=int, default=15, help="stop after this many epochs without improvement")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--val", type=float, default=0.15)
-    ap.add_argument("--test", type=float, default=0.15)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--device", default="auto", help="auto, cuda or cpu")
-    args = ap.parse_args()
 
-    t0 = time.time()
-    set_seed(args.seed)
-    device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available()
-                          else ("cpu" if args.device == "auto" else args.device))
-    log(f"device: {device}" + (f" ({torch.cuda.get_device_name(0)})" if device.type == "cuda" else
-                               f" ({torch.get_num_threads()} CPU threads)"))
 
-    # ---- data
-    items = scan_dataset(args.data_dir)
-    items, dup_report = remove_duplicates(items)
-    log(f"images: {dup_report['images_found']} found, {dup_report['images_kept']} kept "
-        f"({dup_report['duplicates_dropped']} duplicates, {dup_report['conflicting_images_dropped']} conflicting)")
-    split = split_items(items, args.val, args.test, args.seed)
-    data = {name: prepare(part) for name, part in split.items()}
-    for name, d in data.items():
-        counts = np.bincount(d["labels"], minlength=4).tolist()
-        log(f"{name}: {len(d['labels'])} images {dict(zip(config.CATEGORIES, counts))}; "
-            f"preprocessing warnings: {d['warnings'] or 'none'}")
+def pick_device(name: str) -> torch.device:
+    if name == "auto":
+        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    return torch.device(name)
 
-    train, val, test = data["train"], data["val"], data["test"]
+
+def train_network(arch: str, train: dict, val: dict, args, device: torch.device, verbose: bool = True) -> dict:
+    """Fine-tune one network; keeps the epoch with the best validation macro-F1."""
     loader = DataLoader(CropDataset(train["crops"], train["labels"], train_augment()),
                         batch_size=args.batch_size, shuffle=True, drop_last=True,
                         num_workers=args.workers, persistent_workers=args.workers > 0)
-
-    # ---- model
-    model = build_model(args.arch, pretrained=True).to(device)
+    model = build_model(arch, pretrained=True).to(device)
     counts = np.bincount(train["labels"], minlength=4)
     class_weights = torch.tensor(len(train["labels"]) / (4 * counts), dtype=torch.float32)
     criterion = torch.nn.CrossEntropyLoss(weight=class_weights.to(device))
@@ -155,13 +128,52 @@ def main() -> None:
             best_state = copy.deepcopy(model.state_dict())
         else:
             stale += 1
-        log(f"epoch {epoch:2d}  train loss {total / n:.4f}  val loss {val_loss:.4f}  "
-            f"val acc {val_acc:.3f}  val macro-F1 {val_f1:.3f}{'  *' if improved else ''}  ({time.time() - t_ep:.0f}s)")
+        if verbose:
+            log(f"epoch {epoch:2d}  train loss {total / n:.4f}  val loss {val_loss:.4f}  val acc {val_acc:.3f}  "
+                f"val macro-F1 {val_f1:.3f}{'  *' if improved else ''}  ({time.time() - t_ep:.0f}s)")
         if stale >= args.patience:
-            log(f"no improvement for {args.patience} epochs; stopping")
+            if verbose:
+                log(f"no improvement for {args.patience} epochs; stopping")
             break
 
     model.load_state_dict(best_state)
+    return {"model": model.eval(), "history": history, "best_epoch": best_epoch, "best_f1": best_f1,
+            "class_weights": class_weights}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--model-dir", type=Path, default=config.MODEL_DIR)
+    ap.add_argument("--docs-dir", type=Path, default=config.DOCS_DIR)
+    ap.add_argument("--arch", default="efficientnet_b0", choices=sorted(ARCHS),
+                    help="efficientnet_b0 scored best in 5-fold cross-validation")
+    ap.add_argument("--test", type=float, default=0.15)
+    add_training_args(ap)
+    args = ap.parse_args()
+
+    t0 = time.time()
+    set_seed(args.seed)
+    device = pick_device(args.device)
+    log(f"device: {device}" + (f" ({torch.cuda.get_device_name(0)})" if device.type == "cuda" else
+                               f" ({torch.get_num_threads()} CPU threads)"))
+
+    # ---- data
+    items = scan_dataset(args.data_dir)
+    items, dup_report = remove_duplicates(items)
+    log(f"images: {dup_report['images_found']} found, {dup_report['images_kept']} kept "
+        f"({dup_report['duplicates_dropped']} duplicates, {dup_report['conflicting_images_dropped']} conflicting)")
+    split = split_items(items, args.val, args.test, args.seed)
+    data = {name: prepare(part) for name, part in split.items()}
+    for name, d in data.items():
+        counts = np.bincount(d["labels"], minlength=4).tolist()
+        log(f"{name}: {len(d['labels'])} images {dict(zip(config.CATEGORIES, counts))}; "
+            f"preprocessing warnings: {d['warnings'] or 'none'}")
+
+    train, val, test = data["train"], data["val"], data["test"]
+    result = train_network(args.arch, train, val, args, device)
+    model, history = result["model"], result["history"]
+    best_epoch, best_f1, class_weights = result["best_epoch"], result["best_f1"], result["class_weights"]
+
     args.model_dir.mkdir(parents=True, exist_ok=True)
     save_weights(model, args.model_dir / WEIGHTS_FILE)
 
