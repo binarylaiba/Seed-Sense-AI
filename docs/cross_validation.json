@@ -1,0 +1,481 @@
+{
+  "folds": 5,
+  "seed": 42,
+  "images": 3010,
+  "summary": {
+    "resnet50": {
+      "accuracy": {
+        "mean": 0.8631,
+        "std": 0.0126
+      },
+      "macro_f1": {
+        "mean": 0.8461,
+        "std": 0.0145
+      },
+      "quadratic_kappa": {
+        "mean": 0.9396,
+        "std": 0.0053
+      },
+      "within_one_class": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "ece_calibrated": {
+        "mean": 0.0266,
+        "std": 0.0104
+      }
+    },
+    "efficientnet_b0": {
+      "accuracy": {
+        "mean": 0.8741,
+        "std": 0.0139
+      },
+      "macro_f1": {
+        "mean": 0.8577,
+        "std": 0.0174
+      },
+      "quadratic_kappa": {
+        "mean": 0.9432,
+        "std": 0.0067
+      },
+      "within_one_class": {
+        "mean": 0.9997,
+        "std": 0.0008
+      },
+      "ece_calibrated": {
+        "mean": 0.0228,
+        "std": 0.0091
+      }
+    },
+    "resnet18": {
+      "accuracy": {
+        "mean": 0.8701,
+        "std": 0.0164
+      },
+      "macro_f1": {
+        "mean": 0.8532,
+        "std": 0.02
+      },
+      "quadratic_kappa": {
+        "mean": 0.9413,
+        "std": 0.0067
+      },
+      "within_one_class": {
+        "mean": 0.9993,
+        "std": 0.0009
+      },
+      "ece_calibrated": {
+        "mean": 0.0241,
+        "std": 0.0073
+      }
+    },
+    "OpenCV features + logistic regression": {
+      "accuracy": {
+        "mean": 0.6385,
+        "std": 0.0284
+      },
+      "macro_f1": {
+        "mean": 0.628,
+        "std": 0.0246
+      },
+      "quadratic_kappa": {
+        "mean": 0.7721,
+        "std": 0.0252
+      },
+      "within_one_class": {
+        "mean": 0.9495,
+        "std": 0.0127
+      },
+      "ece_calibrated": {
+        "mean": 0.0381,
+        "std": 0.0156
+      }
+    },
+    "resnet50 + efficientnet_b0 (averaged)": {
+      "accuracy": {
+        "mean": 0.8741,
+        "std": 0.0123
+      },
+      "macro_f1": {
+        "mean": 0.8575,
+        "std": 0.0148
+      },
+      "quadratic_kappa": {
+        "mean": 0.9439,
+        "std": 0.0048
+      },
+      "within_one_class": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "ece_calibrated": {
+        "mean": 0.0229,
+        "std": 0.0048
+      }
+    },
+    "resnet50 + resnet18 (averaged)": {
+      "accuracy": {
+        "mean": 0.8688,
+        "std": 0.0141
+      },
+      "macro_f1": {
+        "mean": 0.8509,
+        "std": 0.0166
+      },
+      "quadratic_kappa": {
+        "mean": 0.9413,
+        "std": 0.0054
+      },
+      "within_one_class": {
+        "mean": 0.9997,
+        "std": 0.0008
+      },
+      "ece_calibrated": {
+        "mean": 0.0287,
+        "std": 0.0071
+      }
+    },
+    "efficientnet_b0 + resnet18 (averaged)": {
+      "accuracy": {
+        "mean": 0.8764,
+        "std": 0.0125
+      },
+      "macro_f1": {
+        "mean": 0.8605,
+        "std": 0.0145
+      },
+      "quadratic_kappa": {
+        "mean": 0.9439,
+        "std": 0.0058
+      },
+      "within_one_class": {
+        "mean": 0.9993,
+        "std": 0.0009
+      },
+      "ece_calibrated": {
+        "mean": 0.0209,
+        "std": 0.0079
+      }
+    },
+    "resnet50 + efficientnet_b0 + resnet18 (averaged)": {
+      "accuracy": {
+        "mean": 0.8777,
+        "std": 0.0123
+      },
+      "macro_f1": {
+        "mean": 0.8618,
+        "std": 0.0149
+      },
+      "quadratic_kappa": {
+        "mean": 0.9452,
+        "std": 0.0047
+      },
+      "within_one_class": {
+        "mean": 0.9997,
+        "std": 0.0008
+      },
+      "ece_calibrated": {
+        "mean": 0.0278,
+        "std": 0.0105
+      }
+    }
+  },
+  "per_fold": {
+    "resnet50": [
+      {
+        "accuracy": 0.8804,
+        "macro_f1": 0.8688,
+        "quadratic_kappa": 0.945,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0092
+      },
+      {
+        "accuracy": 0.8555,
+        "macro_f1": 0.8396,
+        "quadratic_kappa": 0.9364,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0348
+      },
+      {
+        "accuracy": 0.8472,
+        "macro_f1": 0.8295,
+        "quadratic_kappa": 0.9321,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0339
+      },
+      {
+        "accuracy": 0.8671,
+        "macro_f1": 0.8486,
+        "quadratic_kappa": 0.941,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0262
+      },
+      {
+        "accuracy": 0.8654,
+        "macro_f1": 0.844,
+        "quadratic_kappa": 0.9434,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0291
+      }
+    ],
+    "efficientnet_b0": [
+      {
+        "accuracy": 0.8837,
+        "macro_f1": 0.8708,
+        "quadratic_kappa": 0.9468,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0162
+      },
+      {
+        "accuracy": 0.8887,
+        "macro_f1": 0.8767,
+        "quadratic_kappa": 0.9505,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.013
+      },
+      {
+        "accuracy": 0.8671,
+        "macro_f1": 0.8474,
+        "quadratic_kappa": 0.9391,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0364
+      },
+      {
+        "accuracy": 0.8771,
+        "macro_f1": 0.8598,
+        "quadratic_kappa": 0.9458,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.023
+      },
+      {
+        "accuracy": 0.8538,
+        "macro_f1": 0.8339,
+        "quadratic_kappa": 0.9337,
+        "within_one_class": 0.9983,
+        "ece_calibrated": 0.0253
+      }
+    ],
+    "resnet18": [
+      {
+        "accuracy": 0.887,
+        "macro_f1": 0.8721,
+        "quadratic_kappa": 0.9467,
+        "within_one_class": 0.9983,
+        "ece_calibrated": 0.0242
+      },
+      {
+        "accuracy": 0.8837,
+        "macro_f1": 0.8714,
+        "quadratic_kappa": 0.9495,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0295
+      },
+      {
+        "accuracy": 0.8505,
+        "macro_f1": 0.8315,
+        "quadratic_kappa": 0.9332,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0329
+      },
+      {
+        "accuracy": 0.8555,
+        "macro_f1": 0.8329,
+        "quadratic_kappa": 0.9383,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0155
+      },
+      {
+        "accuracy": 0.8738,
+        "macro_f1": 0.8581,
+        "quadratic_kappa": 0.9388,
+        "within_one_class": 0.9983,
+        "ece_calibrated": 0.0184
+      }
+    ],
+    "OpenCV features + logistic regression": [
+      {
+        "accuracy": 0.6561,
+        "macro_f1": 0.6466,
+        "quadratic_kappa": 0.7638,
+        "within_one_class": 0.9419,
+        "ece_calibrated": 0.0438
+      },
+      {
+        "accuracy": 0.608,
+        "macro_f1": 0.6001,
+        "quadratic_kappa": 0.7549,
+        "within_one_class": 0.9402,
+        "ece_calibrated": 0.0259
+      },
+      {
+        "accuracy": 0.6777,
+        "macro_f1": 0.6588,
+        "quadratic_kappa": 0.8148,
+        "within_one_class": 0.9701,
+        "ece_calibrated": 0.0627
+      },
+      {
+        "accuracy": 0.6329,
+        "macro_f1": 0.6247,
+        "quadratic_kappa": 0.7534,
+        "within_one_class": 0.9419,
+        "ece_calibrated": 0.0321
+      },
+      {
+        "accuracy": 0.6179,
+        "macro_f1": 0.6099,
+        "quadratic_kappa": 0.7738,
+        "within_one_class": 0.9535,
+        "ece_calibrated": 0.026
+      }
+    ],
+    "resnet50 + efficientnet_b0 (averaged)": [
+      {
+        "accuracy": 0.8953,
+        "macro_f1": 0.8822,
+        "quadratic_kappa": 0.9518,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0274
+      },
+      {
+        "accuracy": 0.8721,
+        "macro_f1": 0.8581,
+        "quadratic_kappa": 0.9433,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0184
+      },
+      {
+        "accuracy": 0.8654,
+        "macro_f1": 0.8463,
+        "quadratic_kappa": 0.939,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0181
+      },
+      {
+        "accuracy": 0.8721,
+        "macro_f1": 0.8549,
+        "quadratic_kappa": 0.9439,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0281
+      },
+      {
+        "accuracy": 0.8654,
+        "macro_f1": 0.8458,
+        "quadratic_kappa": 0.9417,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0227
+      }
+    ],
+    "resnet50 + resnet18 (averaged)": [
+      {
+        "accuracy": 0.8854,
+        "macro_f1": 0.8688,
+        "quadratic_kappa": 0.9458,
+        "within_one_class": 0.9983,
+        "ece_calibrated": 0.0286
+      },
+      {
+        "accuracy": 0.8704,
+        "macro_f1": 0.8549,
+        "quadratic_kappa": 0.943,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0207
+      },
+      {
+        "accuracy": 0.8472,
+        "macro_f1": 0.8252,
+        "quadratic_kappa": 0.9319,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0227
+      },
+      {
+        "accuracy": 0.8654,
+        "macro_f1": 0.8457,
+        "quadratic_kappa": 0.9421,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0362
+      },
+      {
+        "accuracy": 0.8754,
+        "macro_f1": 0.8598,
+        "quadratic_kappa": 0.9436,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0354
+      }
+    ],
+    "efficientnet_b0 + resnet18 (averaged)": [
+      {
+        "accuracy": 0.8953,
+        "macro_f1": 0.8814,
+        "quadratic_kappa": 0.9506,
+        "within_one_class": 0.9983,
+        "ece_calibrated": 0.0296
+      },
+      {
+        "accuracy": 0.8804,
+        "macro_f1": 0.8676,
+        "quadratic_kappa": 0.9474,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0205
+      },
+      {
+        "accuracy": 0.8621,
+        "macro_f1": 0.8435,
+        "quadratic_kappa": 0.9372,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0115
+      },
+      {
+        "accuracy": 0.8738,
+        "macro_f1": 0.8541,
+        "quadratic_kappa": 0.9457,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0149
+      },
+      {
+        "accuracy": 0.8704,
+        "macro_f1": 0.8557,
+        "quadratic_kappa": 0.9387,
+        "within_one_class": 0.9983,
+        "ece_calibrated": 0.028
+      }
+    ],
+    "resnet50 + efficientnet_b0 + resnet18 (averaged)": [
+      {
+        "accuracy": 0.897,
+        "macro_f1": 0.8844,
+        "quadratic_kappa": 0.9509,
+        "within_one_class": 0.9983,
+        "ece_calibrated": 0.029
+      },
+      {
+        "accuracy": 0.8804,
+        "macro_f1": 0.8674,
+        "quadratic_kappa": 0.9474,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.014
+      },
+      {
+        "accuracy": 0.8638,
+        "macro_f1": 0.845,
+        "quadratic_kappa": 0.9385,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0209
+      },
+      {
+        "accuracy": 0.8754,
+        "macro_f1": 0.8571,
+        "quadratic_kappa": 0.9462,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.0393
+      },
+      {
+        "accuracy": 0.8721,
+        "macro_f1": 0.8553,
+        "quadratic_kappa": 0.9428,
+        "within_one_class": 1.0,
+        "ece_calibrated": 0.036
+      }
+    ]
+  }
+}

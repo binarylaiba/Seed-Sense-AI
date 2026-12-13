@@ -1,0 +1,16 @@
+# Image analysis (Member 1). Install on top of requirements.txt.
+#
+# PyTorch: pick the build for your machine first, then install the rest:
+#   NVIDIA GPU (RTX 50xx needs CUDA 12.8+):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#   CPU only (enough to run analyze_image; training is slower):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements-ml.txt
+torch>=2.6
+torchvision>=0.21
+opencv-python-headless>=4.10
+numpy>=1.26
+pillow>=10.0
+scikit-learn>=1.5
+matplotlib>=3.8
+pytest>=8.0
