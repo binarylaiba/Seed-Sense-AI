@@ -13,3 +13,12 @@ data/uploads/*
 data/*.db
 data/*.db-wal
 data/*.db-shm
+
+# Training dataset (download separately, see image_analysis/README.md)
+data/raw/
+
+# Test caches
+.pytest_cache/
+
+# Model comparison runs (the chosen model is copied to models/)
+runs/
