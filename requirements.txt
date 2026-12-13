@@ -5,6 +5,9 @@ python-multipart==0.0.34
 pillow==13.0.0
 python-dotenv==1.2.4
 
+# Agents (Member 3)
+crewai==1.15.52
+
 # Frontend (Member 5)
 streamlit==1.68.0
 matplotlib==3.11.2
