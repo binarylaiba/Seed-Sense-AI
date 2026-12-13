@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Runtime data (uploaded images and the SQLite database)
+data/uploads/*
+!data/uploads/.gitkeep
+data/*.db
+data/*.db-wal
+data/*.db-shm
