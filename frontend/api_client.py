@@ -4,8 +4,21 @@ import os
 from typing import Literal
 
 import requests
+import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
-BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
+
+def _configured_backend_url() -> str:
+    backend_url = os.getenv("BACKEND_URL")
+    if backend_url:
+        return backend_url.rstrip("/")
+    try:
+        return st.secrets["BACKEND_URL"].rstrip("/")
+    except (KeyError, StreamlitSecretNotFoundError):
+        return "http://127.0.0.1:8000"
+
+
+BACKEND_URL = _configured_backend_url()
 TIMEOUT = float(os.getenv("BACKEND_TIMEOUT_SECONDS", "120"))
 
 
